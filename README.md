@@ -58,4 +58,4 @@ README.md
 
 ## License
 
-MIT (add a `LICENSE` file if your submission requires one).
+MIT 
