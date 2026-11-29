@@ -1,0 +1,7 @@
+{
+  "name": "clear-air-companion",
+  "version": "1.0.0",
+  "description": "GenAI-powered assistant for winter smog and urban air pollution",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
