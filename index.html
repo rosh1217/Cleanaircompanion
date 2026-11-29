@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Clear Air Companion – Winter smog assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#plan-heading">Skip to your plan</a>
+<main>
+  <h1>Clear Air Companion</h1>
+  <p class="sub">Tell us about your household and today’s air. Get a low-emission routine, indoor air hacks and cleaner alternatives, with the reason behind each.</p>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1">1. Your situation</h2>
+    <div class="grid">
+      <div><label for="city">City or area</label><input type="text" id="city" value="Pune" autocomplete="off"></div>
+      <div><label for="aqi">Today’s AQI (from SAFAR, CPCB or an AQI app)</label>
+        <input type="number" id="aqi" value="260" min="0" max="999" inputmode="numeric" aria-describedby="aqi-error">
+        <div id="aqi-error" class="error" role="alert"></div></div>
+      <div><label for="commute">Main commute</label><select id="commute"><option value="two">Two-wheeler</option><option value="car">Car</option><option value="bus">Bus or metro</option><option value="walk">Walk or cycle</option><option value="wfh">Work from home</option></select></div>
+      <div><label for="cook">Cooking fuel</label><select id="cook"><option value="lpg">LPG or PNG</option><option value="induction">Induction or electric</option><option value="bio">Wood, chulha or coal</option></select></div>
+      <div><label for="heat">Winter heating</label><select id="heat"><option value="none">None, blankets</option><option value="elec">Electric heater</option><option value="fire">Wood, coal or waste burning</option></select></div>
+      <div><label for="home">Home type</label><select id="home"><option value="flat">Apartment</option><option value="house">Independent house</option><option value="slum">Small or poorly sealed room</option></select></div>
+    </div>
+    <fieldset class="chk">
+      <legend>Who is in your household?</legend>
+      <label><input type="checkbox" id="kids"> Children under 12</label>
+      <label><input type="checkbox" id="old"> Elderly (65+)</label>
+      <label><input type="checkbox" id="asthma"> Asthma, heart or lung condition</label>
+      <label><input type="checkbox" id="preg"> Pregnancy</label>
+      <label><input type="checkbox" id="purifier"> I own an air purifier</label>
+      <label><input type="checkbox" id="outdoor"> Work outdoors</label>
+    </fieldset>
+    <div class="row"><button type="button" id="go">Build my plan</button><button type="button" class="alt" id="ai" hidden>Personalize with AI</button></div>
+  </section>
+
+  <section id="result" hidden aria-live="polite">
+    <div class="card"><div class="aqi"><div class="badge" id="badge"></div>
+      <div><h2 id="plan-heading" tabindex="-1"></h2><p id="lead"></p></div></div></div>
+    <div id="plan"></div>
+    <div class="card" id="aicard" hidden><h2>AI-personalized routine</h2><div class="out" id="aiout" aria-live="polite"></div></div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2">2. Ask the assistant</h2>
+    <p class="note" id="mode" role="status"></p>
+    <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
+    <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <div class="row chatrow"><label for="q" class="sr">Your question</label>
+      <input type="text" id="q" placeholder="e.g. Is it safe for my son to play outside today?" autocomplete="off">
+      <button type="button" id="send">Send</button></div>
+  </section>
+
+  <p class="note">Estimates are approximate and based on general public-health findings; actual benefits vary with mask fit, ventilation and local sources. This is not medical advice. If anyone has trouble breathing, chest pain or dizziness, seek medical care.</p>
+</main>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
